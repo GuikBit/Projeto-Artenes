@@ -1,7 +1,9 @@
 "use client"
 
+import { useMemo } from "react"
 import { TrendingUp, TrendingDown, DollarSign, Users, BarChart3 } from "lucide-react"
 import { LaserFlow } from "../LaserFlow"
+import { useThemeColors } from "@/hooks/use-theme-colors"
 
 /* Mini SVG sparkline paths — cada benefício tem um gráfico de fundo único */
 const sparklines = {
@@ -68,8 +70,8 @@ const benefits: Benefit[] = [
     metric: "24/7",
     trend: "neutral",
     sparkline: sparklines.bars,
-    color: "#365bd1",
-    glowColor: "rgba(54, 91, 209, 0.15)",
+    color: "__THEME_ACCENT__",
+    glowColor: "__THEME_ACCENT_GLOW__",
     barData: [60, 75, 45, 90, 55, 80, 70, 95, 50, 85, 65, 88],
   },
 ]
@@ -152,6 +154,18 @@ function SparklineChart({ path, color }: { path: string; color: string }) {
 }
 
 export function Benefits() {
+  const themeColors = useThemeColors()
+
+  // Replace placeholder accent color with resolved hex (SVGs need real hex for gradient IDs)
+  const renderedBenefits = useMemo(() =>
+    benefits.map(b =>
+      b.color === "__THEME_ACCENT__"
+        ? { ...b, color: themeColors.accent, glowColor: `${themeColors.accent}26` }
+        : b
+    ),
+    [themeColors.accent]
+  )
+
   return (
     <section className="py-20 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -169,7 +183,7 @@ export function Benefits() {
 
         {/* Benefits Grid */}
         <div className="mt-16 grid gap-6 sm:grid-cols-2">
-          {benefits.map((benefit) => {
+          {renderedBenefits.map((benefit) => {
             const TrendIcon = benefit.trend === "down" ? TrendingDown : TrendingUp
             const isDown = benefit.trend === "down"
             const isNeutral = benefit.trend === "neutral"

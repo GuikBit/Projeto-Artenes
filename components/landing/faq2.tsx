@@ -130,8 +130,8 @@ export function FAQ2() {
                     className="absolute inset-0 opacity-[0.05]"
                     style={{
                         backgroundImage: `
-                        linear-gradient(rgba(54, 91, 209, 0.5) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(54, 91, 209, 0.5) 1px, transparent 1px)
+                        linear-gradient(rgba(var(--accent-rgb), 0.5) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(var(--accent-rgb), 0.5) 1px, transparent 1px)
                         `,
                         backgroundSize: '60px 60px',
                     }}
@@ -161,7 +161,7 @@ export function FAQ2() {
                             className={cn(
                             "rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 cursor-pointer",
                             activeCategory === category.id
-                                ? "bg-accent text-accent-foreground shadow-[0_0_20px_rgba(54,91,209,0.3)]"
+                                ? "bg-accent text-accent-foreground shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)]"
                                 : "border border-accent/30 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground"
                             )}
                         >

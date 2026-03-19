@@ -190,15 +190,15 @@ export function Testimonials() {
             className="absolute inset-0 opacity-[0.07]"
             style={{
               backgroundImage: `
-                linear-gradient(rgba(54, 91, 209, 0.5) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(54, 91, 209, 0.5) 1px, transparent 1px)
+                linear-gradient(rgba(var(--accent-rgb), 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(var(--accent-rgb), 0.5) 1px, transparent 1px)
               `,
               backgroundSize: '40px 40px',
             }}
           />
 
           {/* Gradiente radial central */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(54,91,209,0.15)_0%,transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(var(--accent-rgb),0.15)_0%,transparent_70%)]" />
 
           {/* Glow superior */}
           <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-40 rounded-full bg-accent/20 blur-[100px] pointer-events-none" />
@@ -208,10 +208,10 @@ export function Testimonials() {
 
           {/* Linhas diagonais decorativas */}
           <svg className="absolute inset-0 w-full h-full opacity-[0.04] pointer-events-none" preserveAspectRatio="none">
-            <line x1="0%" y1="0%" x2="100%" y2="100%" stroke="#365bd1" strokeWidth="1" />
-            <line x1="100%" y1="0%" x2="0%" y2="100%" stroke="#C74BF2" strokeWidth="1" />
-            <line x1="50%" y1="0%" x2="100%" y2="50%" stroke="#365bd1" strokeWidth="0.5" />
-            <line x1="0%" y1="50%" x2="50%" y2="100%" stroke="#C74BF2" strokeWidth="0.5" />
+            <line x1="0%" y1="0%" x2="100%" y2="100%" stroke="var(--accent-hex)" strokeWidth="1" />
+            <line x1="100%" y1="0%" x2="0%" y2="100%" stroke="var(--accent-secondary)" strokeWidth="1" />
+            <line x1="50%" y1="0%" x2="100%" y2="50%" stroke="var(--accent-hex)" strokeWidth="0.5" />
+            <line x1="0%" y1="50%" x2="50%" y2="100%" stroke="var(--accent-secondary)" strokeWidth="0.5" />
           </svg>
 
           {/* Conteúdo */}

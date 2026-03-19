@@ -192,7 +192,7 @@ export function HowItWorks() {
                     className={cn(
                       "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-all duration-400",
                       isActive
-                        ? "bg-accent text-accent-foreground shadow-[0_0_20px_rgba(54,91,209,0.4)]"
+                        ? "bg-accent text-accent-foreground shadow-[0_0_20px_rgba(var(--accent-rgb),0.4)]"
                         : "bg-white/5 text-muted-foreground group-hover:bg-white/10"
                     )}
                   >
@@ -335,7 +335,7 @@ export function HowItWorks() {
                     className={cn(
                       "flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full transition-all duration-300",
                       isActive
-                        ? "bg-accent text-accent-foreground shadow-[0_0_24px_rgba(54,91,209,0.5)] scale-110"
+                        ? "bg-accent text-accent-foreground shadow-[0_0_24px_rgba(var(--accent-rgb),0.5)] scale-110"
                         : "bg-white/5 text-muted-foreground border border-white/10"
                     )}
                   >

@@ -8,12 +8,14 @@ import { ArrowRight, Play } from 'lucide-react';
 import Link from 'next/link';
 import { HeroInfo } from './HeroInfo';
 import { useIsMobile } from '../ui/use-mobile';
+import { useThemeColors } from "@/hooks/use-theme-colors"
 
 
 function LaserFlowBoxExample() {
   const revealImgRef = useRef(null);
 
   const isMobile = useIsMobile();
+  const themeColors = useThemeColors()
 
   return (
     // <div
@@ -41,7 +43,7 @@ function LaserFlowBoxExample() {
         height: isMobile?'1500px':'1200px', 
         position: 'relative', 
         overflow: 'hidden',
-        backgroundColor: '#060010'
+        backgroundColor: 'var(--surface-dark)'
       }}
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
@@ -64,13 +66,13 @@ function LaserFlowBoxExample() {
       <LaserFlow
         horizontalBeamOffset={0.1}
         verticalBeamOffset={0.0}
-        color="#365bd1"
+        color={themeColors.accent}
       />
 
       <div className='absolute top-30 left-1/2 -translate-x-1/2 z-10  backdrop-blur-md py-3 rounded-3xl w-[96%] md:w-[80%]'>
         <div className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute top-0 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
-            <div className="absolute top-1/4 right-0 h-[400px] w-[400px] rounded-full bg-accent/10 blur-[100px]" />
+          <div className="absolute top-0 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
+          <div className="absolute top-1/4 right-0 h-[400px] w-[400px] rounded-full bg-accent/10 blur-[100px]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -160,18 +162,6 @@ function LaserFlowBoxExample() {
           WebkitMaskRepeat: 'no-repeat',
           maskRepeat: 'no-repeat'
         }}
-        horizontalSizing={0.89}
-        verticalSizing={5}
-        wispDensity={2.4}
-        wispSpeed={15}
-        wispIntensity={5}
-        flowSpeed={0.35}
-        flowStrength={0.25}
-        fogIntensity={0.45}
-        fogScale={0.3}
-        fogFallSpeed={0.6}
-        decay={1.1}
-        falloffStart={1.2}
         />
     </div>
   );

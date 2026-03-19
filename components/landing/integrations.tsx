@@ -4,6 +4,7 @@ import { MessageCircle, Send, Instagram, Facebook, Phone, Mail, BrainCircuit, Mi
 import { LaserFlow } from "../LaserFlow"
 import Radar from "../Radar"
 import LogoLoop, { type LogoItem } from "../LogoLoop"
+import { useThemeColors } from "@/hooks/use-theme-colors"
 
 interface Integration {
   icon: LucideIcon
@@ -168,6 +169,7 @@ function CircuitLines({ color }: { color: string }) {
 }
 
 export function Integrations() {
+  const themeColors = useThemeColors()
   return (
     <section id="integrations" className="relative py-20 sm:py-32 overflow-hidden bg-surface-dark">
       {/* LaserFlow background */}
@@ -182,8 +184,8 @@ export function Integrations() {
           sweepSpeed={1}
           sweepWidth={2}
           sweepLobes={1}
-          color="#365bd1"
-          backgroundColor="#060010"
+          color={themeColors.accent}
+          backgroundColor={themeColors.surfaceDark}
           falloff={2}
           brightness={1}
           enableMouseInteraction
@@ -284,8 +286,8 @@ export function Integrations() {
 
           {/* AI Integration — full-width card */}
           <article
-            className="group relative col-span-1 sm:col-span-2 lg:col-span-3 overflow-hidden rounded-2xl border border-[#365bd1]/20  p-8 sm:p-10"
-            style={{ backgroundColor: "rgba(54, 91, 209, 0.04)" }}
+            className="group relative col-span-1 sm:col-span-2 lg:col-span-3 overflow-hidden rounded-2xl border border-accent/20  p-8 sm:p-10"
+            style={{ backgroundColor: "rgba(var(--accent-rgb), 0.04)" }}
           >
             {/* Background decorations */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -293,16 +295,16 @@ export function Integrations() {
               <div
                 className="absolute inset-0 opacity-[0.03]"
                 style={{
-                  backgroundImage: "linear-gradient(rgba(107, 140, 255, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(107, 140, 255, 0.5) 1px, transparent 1px)",
+                  backgroundImage: "linear-gradient(rgba(var(--accent-light-rgb), 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--accent-light-rgb), 0.5) 1px, transparent 1px)",
                   backgroundSize: "40px 40px",
                 }}
               />
               {/* Glow top-left */}
-              <div className="absolute -top-24 -left-24 h-[350px] w-[350px] rounded-full bg-[#365bd1]/10 blur-[120px]" />
+              <div className="absolute -top-24 -left-24 h-[350px] w-[350px] rounded-full bg-accent/10 blur-[120px]" />
               {/* Glow bottom-right */}
-              <div className="absolute -bottom-24 -right-24 h-[300px] w-[300px] rounded-full bg-[#C74BF2]/8 blur-[100px]" />
+              <div className="absolute -bottom-24 -right-24 h-[300px] w-[300px] rounded-full bg-accent-secondary/8 blur-[100px]" />
               {/* Circuit lines */}
-              <CircuitLines color="#365bd1" />
+              <CircuitLines color={themeColors.accent} />
             </div>
 
             <div className="relative z-10">
@@ -310,19 +312,19 @@ export function Integrations() {
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
                 <div className="flex items-center gap-4">
                   <div
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#365bd1]/30"
-                    style={{ backgroundColor: "rgba(54, 91, 209, 0.12)" }}
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-accent/30"
+                    style={{ backgroundColor: "rgba(var(--accent-rgb), 0.12)" }}
                   >
-                    <BrainCircuit className="h-7 w-7 text-[#6b8cff]" />
+                    <BrainCircuit className="h-7 w-7 text-accent-light" />
                   </div>
                   <div>
                     <div className="flex items-center gap-3">
                       <h3 className="text-2xl font-bold text-card-foreground">
                         Inteligência Artificial
                       </h3>
-                      <div className="flex items-center gap-1.5 rounded-full px-2.5 py-1" style={{ backgroundColor: "rgba(54, 91, 209, 0.12)" }}>
-                        <PulseRing color="#6b8cff" />
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6b8cff]">
+                      <div className="flex items-center gap-1.5 rounded-full px-2.5 py-1" style={{ backgroundColor: "rgba(var(--accent-rgb), 0.12)" }}>
+                        <PulseRing color={themeColors.accentLight} />
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-accent-light">
                           Core
                         </span>
                       </div>
@@ -339,11 +341,11 @@ export function Integrations() {
                 {aiFeatures.map((feature) => (
                   <div
                     key={feature.title}
-                    className="group/item relative rounded-xl  border-white/[0.04] p-5 transition-all duration-300 hover:border-[#365bd1]/20 hover:bg-white/[0.02]"
+                    className="group/item relative rounded-xl  border-white/[0.04] p-5 transition-all duration-300 hover:border-accent/20 hover:bg-white/[0.02]"
                   >
                     <div className="mb-3 flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#365bd1]/10 border border-[#365bd1]/20 transition-colors duration-300 group-hover/item:bg-[#365bd1]/15">
-                        <feature.icon className="h-4.5 w-4.5 text-[#6b8cff]" />
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10 border border-accent/20 transition-colors duration-300 group-hover/item:bg-accent/15">
+                        <feature.icon className="h-4.5 w-4.5 text-accent-light" />
                       </div>
                       <h4 className="text-sm font-semibold text-card-foreground">{feature.title}</h4>
                     </div>
@@ -355,9 +357,9 @@ export function Integrations() {
               </div>
 
               {/* Bottom accent bar */}
-              <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-xl border border-white/[0.04] p-4 sm:px-6" style={{ backgroundColor: "rgba(54, 91, 209, 0.04)" }}>
+              <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-xl border border-white/[0.04] p-4 sm:px-6" style={{ backgroundColor: "rgba(var(--accent-rgb), 0.04)" }}>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#C74BF2]" />
+                  <Sparkles className="h-4 w-4 text-accent-secondary" />
                   <span className="text-sm font-medium text-card-foreground">Powered by LLMs de última geração</span>
                 </div>
                 <div className="hidden sm:block h-4 w-px bg-white/10" />
@@ -365,7 +367,7 @@ export function Integrations() {
                   {["MCP Tools", "Contexto", "RAG", "Function Calling", "Streaming"].map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center rounded-md border border-[#365bd1]/20 bg-[#365bd1]/8 px-2 py-0.5 text-[11px] font-medium text-[#6b8cff]/90"
+                      className="inline-flex items-center rounded-md border border-accent/20 bg-accent/8 px-2 py-0.5 text-[11px] font-medium text-accent-light/90"
                     >
                       {tag}
                     </span>
@@ -389,7 +391,7 @@ export function Integrations() {
             gap={48}
             pauseOnHover
             fadeOut
-            fadeOutColor="#060010"
+            fadeOutColor={themeColors.surfaceDark}
             className="opacity-40 hover:opacity-70 transition-opacity duration-500"
             ariaLabel="Logos de plataformas externas integradas"
           />

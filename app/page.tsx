@@ -9,11 +9,13 @@ import LaserFlowBoxExample from "@/components/landing/hero2"
 import { Pricing } from "@/components/landing/pricing"
 import { FAQ2 } from "@/components/landing/faq2"
 import { HeaderNebula } from "@/components/landing/header-nebula"
+import { ThemeToggle } from "@/components/ThemeToggle"
 
 
 export default function Home() {
   return (
     <>
+      <ThemeToggle />
       <HeaderNebula logo={logo} />
       <main>
         {/* <Hero /> */}

@@ -198,9 +198,9 @@ export function Features() {
         {/* Features Grid */}
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
-            <SpotlightCard key={feature.title} className="relative h-full flex flex-col" spotlightColor="rgba(54, 91, 209, 0.2)">
+            <SpotlightCard key={feature.title} className="relative h-full flex flex-col" spotlightColor="rgba(var(--accent-rgb), 0.2)">
                 <GlareHover
-                  glareColor="#1e254d"
+                  glareColor="var(--glare-color)"
                   glareOpacity={0.3}
                   glareAngle={-30}
                   glareSize={300}

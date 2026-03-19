@@ -92,7 +92,7 @@ export function Pricing() {
   const getPriceMultiplier = () => (billingPeriod === "monthly" ? 1.2 : 1)
 
   return (
-    <section id="pricing" className="py-20 sm:py-32 border bg-[#061028]">
+    <section id="pricing" className="py-20 sm:py-32 border bg-pricing-bg">
       <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
