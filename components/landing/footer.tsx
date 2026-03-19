@@ -9,7 +9,7 @@ const footerLinks = {
     { label: "Changelog", href: "#" },
   ],
   empresa: [
-    { label: "Sobre", href: "#" },
+    { label: "Sobre", href: "/sobre" },
     { label: "Blog", href: "#" },
     { label: "Carreiras", href: "#" },
     { label: "Contato", href: "#" },

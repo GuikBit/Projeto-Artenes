@@ -3,6 +3,8 @@
 import { useState } from "react"
 import { Users, Check, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { motion } from "motion/react"
+import { AnimatedPrice } from "../AnimatedPrice"
 
 type BillingPeriod = "yearly" | "monthly"
 
@@ -29,10 +31,10 @@ const freeFeatures = [
 
 const plusTiers: PricingTier[] = [
   {
-    name: "PLUS",
-    originalPrice: 149,
-    discountedPrice: 129,
-    description: "Uma conta — todos os recursos, sem limites. Ideal para profissionais autônomos.",
+    name: "BáSICO",
+    originalPrice: 449,
+    discountedPrice: 369,
+    description: "Pacote de 2 licenças — todos os recursos, sem limites. Ideal para profissionais autônomos.",
     features: [
       { name: "Atendimento omnichannel", included: true },
       { name: "Canais ilimitados", included: true },
@@ -41,16 +43,34 @@ const plusTiers: PricingTier[] = [
       { name: "Relatórios avançados", included: true },
       { name: "Discador automático", included: true },
       { name: "URA inteligente", included: true },
-      { name: "Chamadas de voz com IA", included: false },
       { name: "Integrações CRM", included: true },
+      { name: "Chamadas de voz com IA", included: false },      
+      { name: "Suporte prioritário", included: false },
+    ],
+  },
+  {
+    name: "PLUS",
+    originalPrice: 949,
+    discountedPrice: 799,
+    description: "Pacote de até 6 licenças de contas Plus. Ideal para equipes pequenas que buscam eficiência.",
+    features: [
+      { name: "Atendimento omnichannel", included: true },
+      { name: "Canais ilimitados", included: true },
+      { name: "Chatbot IA avançado", included: true },
+      { name: "Mensagens ilimitadas", included: true },
+      { name: "Relatórios avançados", included: true },
+      { name: "Discador automático", included: true },
+      { name: "URA inteligente", included: true },
+      { name: "Integrações CRM", included: true },
+      { name: "Chamadas de voz com IA", included: false },    
       { name: "Suporte prioritário", included: false },
     ],
   },
   {
     name: "EQUIPE",
-    originalPrice: 329,
-    discountedPrice: 279,
-    description: "Pacote de 2 a 6 contas Plus. Colabore em um espaço compartilhado.",
+    originalPrice: 1929,
+    discountedPrice: 1579,
+    description: "Pacote de até 15 licenças de contas Equipe. Colabore em um espaço compartilhado.",
     features: [
       { name: "Tudo do Plus +", included: true },
       { name: "2 a 6 contas incluídas", included: true },
@@ -67,21 +87,21 @@ const plusTiers: PricingTier[] = [
 ]
 
 export function Pricing() {
-  const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>("yearly")
+  const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>("monthly")
 
   const getPriceMultiplier = () => (billingPeriod === "monthly" ? 1.2 : 1)
 
   return (
-    <section id="pricing" className="py-20 sm:py-32 border bg-surface-dark">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="pricing" className="py-20 sm:py-32 border bg-[#061028]">
+      <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Escolha o{" "}
             <span className="bg-gradient-to-r from-accent to-accent-secondary bg-clip-text text-transparent">
-              Plano Ideal
+              plano ideal
             </span>{" "}
-            Para Você
+            para você
           </h2>
           
           {/* Badge de desconto */}
@@ -91,9 +111,9 @@ export function Pricing() {
         </div>
 
         {/* Cards Container */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 lg:grid-cols-7">
           {/* Free Plan Card */}
-          <div className="relative overflow-hidden rounded-3xl border border-border p-8 bg-surface-card">
+          <div className="relative lg:col-span-2 overflow-hidden rounded-3xl border border-border p-8 bg-surface-card">
             <div className="flex flex-col h-full">
               <h3 className="text-2xl font-semibold italic text-card-foreground">
                 Gratuito
@@ -142,7 +162,7 @@ export function Pricing() {
           </div>
 
           {/* Plus Plan Card */}
-          <div className="relative lg:col-span-2 overflow-hidden rounded-3xl border border-border p-8 bg-surface-card">
+          <div className="relative lg:col-span-5 overflow-hidden rounded-3xl border border-border p-8 bg-surface-card">
             <div className="flex flex-col h-full">
               {/* Header with badge and toggle */}
               <div className="flex items-start justify-between">
@@ -151,27 +171,37 @@ export function Pricing() {
                 </span>
                 
                 {/* Billing Toggle */}
-                <div className="inline-flex items-center rounded-full bg-secondary p-1">
-                  <button
-                    onClick={() => setBillingPeriod("yearly")}
-                    className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
-                      billingPeriod === "yearly"
-                        ? "text-black bg-accent"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    Anual
-                  </button>
+                <div className="relative inline-flex items-center rounded-full bg-secondary p-1">
                   <button
                     onClick={() => setBillingPeriod("monthly")}
-                    className={`rounded-full px-3 py-1 text-sm font-medium transition-colors ${
+                    className={`relative z-10 rounded-full px-3 py-1 text-sm font-medium transition-colors duration-200 ${
                       billingPeriod === "monthly"
-                        ? "text-black bg-accent"
+                        ? "text-black"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     Mensal
                   </button>
+                  <button
+                    onClick={() => setBillingPeriod("yearly")}
+                    className={`relative z-10 rounded-full px-3 py-1 text-sm font-medium transition-colors duration-200 ${
+                      billingPeriod === "yearly"
+                        ? "text-black"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Anual
+                  </button>
+                  <motion.div
+                    layoutId="billing-toggle-indicator"
+                    className="absolute top-1 bottom-1 rounded-full bg-accent"
+                    style={{
+                      left: billingPeriod === "monthly" ? "4px" : undefined,
+                      right: billingPeriod === "yearly" ? "4px" : undefined,
+                      width: billingPeriod === "monthly" ? "calc(50% - 4px)" : "calc(50% - 4px)",
+                    }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
                 </div>
               </div>
 
@@ -180,25 +210,22 @@ export function Pricing() {
               </p>
 
               {/* Pricing Tiers */}
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 ">
+              <div className="mt-6 grid gap-6 sm:grid-cols-3 ">
                 {plusTiers.map((tier) => {
                   const finalPrice = Math.round(tier.discountedPrice * getPriceMultiplier())
                   const originalPrice = Math.round(tier.originalPrice * getPriceMultiplier())
                   
                   return (
                     <div key={tier.name} className="flex flex-col">
-                      <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      <span className="text-xs font-medium uppercase tracking-wider flex items-center gap-3 text-accent">
+                        <div className="h-1 w-6 rounded-2xl bg-accent"></div>
                         {tier.name}
                       </span>
                       <div className="mt-1 flex items-baseline gap-2">
-                        <span className="text-sm text-muted-foreground line-through">
-                          R${originalPrice}
-                        </span>
+                        <AnimatedPrice value={originalPrice} className="text-sm" />
                       </div>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-4xl font-bold text-card-foreground bg-gradient-to-r from-accent to-accent-secondary bg-clip-text text-transparent">
-                            R${finalPrice}
-                        </span>
+                        <AnimatedPrice value={finalPrice} gradient className="text-4xl font-bold" />
                         <span className="text-sm text-muted-foreground">/mês</span>
                       </div>
                       <p className="mt-3 text-sm text-muted-foreground">

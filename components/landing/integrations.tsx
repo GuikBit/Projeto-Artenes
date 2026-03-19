@@ -1,8 +1,9 @@
 "use client"
 
-import { MessageCircle, Send, Instagram, Facebook, Phone, Mail, type LucideIcon } from "lucide-react"
+import { MessageCircle, Send, Instagram, Facebook, Phone, Mail, BrainCircuit, Mic, MessageSquare, FileAudio, HeartPulse, BarChart3, BellRing, Sparkles, type LucideIcon } from "lucide-react"
 import { LaserFlow } from "../LaserFlow"
 import Radar from "../Radar"
+import LogoLoop, { type LogoItem } from "../LogoLoop"
 
 interface Integration {
   icon: LucideIcon
@@ -71,6 +72,56 @@ const integrations: Integration[] = [
   },
 ]
 
+const aiFeatures = [
+  {
+    icon: Mic,
+    title: "Agente de IA na Voz",
+    description: "Atendimento por voz com contexto completo do cliente, busca MCP e tools personalizadas para resolver demandas em tempo real.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Agente de IA no WhatsApp",
+    description: "Atendimento inteligente via WhatsApp com contexto, busca MCP e tools para respostas precisas e automatizadas.",
+  },
+  {
+    icon: FileAudio,
+    title: "Transcrição de Chamadas",
+    description: "Todas as chamadas gravadas são transcritas automaticamente pela IA, gerando resumos e insights acionáveis.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Análise de Sentimento",
+    description: "IA analisa o sentimento do cliente em tempo real durante interações, alertando a equipe sobre situações críticas.",
+  },
+  {
+    icon: BarChart3,
+    title: "Dashboards Inteligentes",
+    description: "Análise de dados com IA que gera dashboards dinâmicos e insights automáticos a partir dos dados do sistema.",
+  },
+  {
+    icon: BellRing,
+    title: "Alertas de Oportunidades",
+    description: "IA identifica padrões e gera alertas proativos de oportunidades de venda, upsell e retenção de clientes.",
+  },
+]
+
+const externalPlatforms: LogoItem[] = [
+  { src: "/logos/hubspot.svg", alt: "HubSpot" },
+  { src: "/logos/zoho.svg", alt: "Zoho CRM" },
+  { src: "/logos/zapier.svg", alt: "Zapier" },
+  { src: "/logos/trello.svg", alt: "Trello" },
+  { src: "/logos/jira.svg", alt: "Jira" },
+  { src: "/logos/notion.svg", alt: "Notion" },
+  { src: "/logos/google-calendar.svg", alt: "Google Calendar" },
+  { src: "/logos/google-sheets.svg", alt: "Google Sheets" },
+  { src: "/logos/stripe.svg", alt: "Stripe" },
+  { src: "/logos/intercom.svg", alt: "Intercom" },
+  { src: "/logos/airtable.svg", alt: "Airtable" },
+  { src: "/logos/zendesk.svg", alt: "Zendesk" },
+  { src: "/logos/asana.svg", alt: "Asana" },
+  { src: "/logos/mailchimp.svg", alt: "Mailchimp" },
+]
+
 /* Ícone de conexão animado (pulso) */
 function PulseRing({ color }: { color: string }) {
   return (
@@ -120,7 +171,7 @@ export function Integrations() {
   return (
     <section id="integrations" className="relative py-20 sm:py-32 overflow-hidden bg-surface-dark">
       {/* LaserFlow background */}
-      <div className="absolute inset-0 z-0 opacity-20">
+      <div className="absolute inset-0 z-0 opacity-10">
         <Radar
           speed={1}
           scale={0.5}
@@ -154,20 +205,21 @@ export function Integrations() {
 
         {/* Integrations Grid */}
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {integrations.map((integration) => (
+          {integrations.map((integration, idx) => (
             <article
               key={integration.name}
-              className="group relative overflow-hidden rounded-2xl border bg-card/80 backdrop-blur-sm p-6 transition-all duration-300"
+              className="group relative overflow-hidden rounded-2xl border backdrop-blur-sm p-6 transition-all duration-300"
               style={{
-                borderColor: 'var(--int-border)',
-                // @ts-expect-error CSS custom property
-                '--int-border': 'var(--color-border)',
+                borderColor: `${integration.color}20`,
+                backgroundColor: `${integration.color}06`,
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.setProperty('--int-border', `${integration.color}50`)
+                e.currentTarget.style.borderColor = `${integration.color}40`
+                e.currentTarget.style.backgroundColor = `${integration.color}0a`
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.setProperty('--int-border', 'var(--color-border)')
+                e.currentTarget.style.borderColor = `${integration.color}20`
+                e.currentTarget.style.backgroundColor = `${integration.color}06`
               }}
             >
               {/* Circuito decorativo de fundo */}
@@ -229,6 +281,118 @@ export function Integrations() {
               </div>
             </article>
           ))}
+
+          {/* AI Integration — full-width card */}
+          <article
+            className="group relative col-span-1 sm:col-span-2 lg:col-span-3 overflow-hidden rounded-2xl border border-[#365bd1]/20  p-8 sm:p-10"
+            style={{ backgroundColor: "rgba(54, 91, 209, 0.04)" }}
+          >
+            {/* Background decorations */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+              {/* Grid pattern */}
+              <div
+                className="absolute inset-0 opacity-[0.03]"
+                style={{
+                  backgroundImage: "linear-gradient(rgba(107, 140, 255, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(107, 140, 255, 0.5) 1px, transparent 1px)",
+                  backgroundSize: "40px 40px",
+                }}
+              />
+              {/* Glow top-left */}
+              <div className="absolute -top-24 -left-24 h-[350px] w-[350px] rounded-full bg-[#365bd1]/10 blur-[120px]" />
+              {/* Glow bottom-right */}
+              <div className="absolute -bottom-24 -right-24 h-[300px] w-[300px] rounded-full bg-[#C74BF2]/8 blur-[100px]" />
+              {/* Circuit lines */}
+              <CircuitLines color="#365bd1" />
+            </div>
+
+            <div className="relative z-10">
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
+                <div className="flex items-center gap-4">
+                  <div
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#365bd1]/30"
+                    style={{ backgroundColor: "rgba(54, 91, 209, 0.12)" }}
+                  >
+                    <BrainCircuit className="h-7 w-7 text-[#6b8cff]" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <h3 className="text-2xl font-bold text-card-foreground">
+                        Inteligência Artificial
+                      </h3>
+                      <div className="flex items-center gap-1.5 rounded-full px-2.5 py-1" style={{ backgroundColor: "rgba(54, 91, 209, 0.12)" }}>
+                        <PulseRing color="#6b8cff" />
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6b8cff]">
+                          Core
+                        </span>
+                      </div>
+                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      IA integrada em todas as camadas do sistema — do atendimento à análise de dados.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* AI Features Grid */}
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {aiFeatures.map((feature) => (
+                  <div
+                    key={feature.title}
+                    className="group/item relative rounded-xl  border-white/[0.04] p-5 transition-all duration-300 hover:border-[#365bd1]/20 hover:bg-white/[0.02]"
+                  >
+                    <div className="mb-3 flex items-center gap-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#365bd1]/10 border border-[#365bd1]/20 transition-colors duration-300 group-hover/item:bg-[#365bd1]/15">
+                        <feature.icon className="h-4.5 w-4.5 text-[#6b8cff]" />
+                      </div>
+                      <h4 className="text-sm font-semibold text-card-foreground">{feature.title}</h4>
+                    </div>
+                    <p className="text-[13px] leading-relaxed text-muted-foreground">
+                      {feature.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom accent bar */}
+              <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-xl border border-white/[0.04] p-4 sm:px-6" style={{ backgroundColor: "rgba(54, 91, 209, 0.04)" }}>
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[#C74BF2]" />
+                  <span className="text-sm font-medium text-card-foreground">Powered by LLMs de última geração</span>
+                </div>
+                <div className="hidden sm:block h-4 w-px bg-white/10" />
+                <div className="flex flex-wrap gap-2">
+                  {["MCP Tools", "Contexto", "RAG", "Function Calling", "Streaming"].map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center rounded-md border border-[#365bd1]/20 bg-[#365bd1]/8 px-2 py-0.5 text-[11px] font-medium text-[#6b8cff]/90"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        {/* External integrations logo carousel */}
+        <div className="mt-16">
+          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">
+            Integre também com as plataformas que você já usa
+          </p>
+          <LogoLoop
+            logos={externalPlatforms}
+            speed={50}
+            direction="left"
+            logoHeight={22}
+            gap={48}
+            pauseOnHover
+            fadeOut
+            fadeOutColor="#060010"
+            className="opacity-40 hover:opacity-70 transition-opacity duration-500"
+            ariaLabel="Logos de plataformas externas integradas"
+          />
         </div>
       </div>
     </section>
