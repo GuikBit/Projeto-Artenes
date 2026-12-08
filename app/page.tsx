@@ -1,36 +1,39 @@
-import { Features } from "@/components/landing/features"
-import { HowItWorks } from "@/components/landing/how-it-works"
-import { Benefits } from "@/components/landing/benefits"
-import { Integrations } from "@/components/landing/integrations"
-import { Testimonials } from "@/components/landing/testimonials"
-import { Footer } from "@/components/landing/footer"
-import logo from '@/public/icon.svg';
-import LaserFlowBoxExample from "@/components/landing/hero2"
-import { Pricing } from "@/components/landing/pricing"
-import { FAQ2 } from "@/components/landing/faq2"
+import logo from "@/public/icon.svg"
 import { HeaderNebula } from "@/components/landing/header-nebula"
-import { ThemeToggle } from "@/components/ThemeToggle"
-
+import { MotionProvider } from "@/components/artenes/motion-provider"
+import { Hero } from "@/components/artenes/hero"
+import { PlatformExplorer } from "@/components/artenes/platform-explorer"
+import { ChannelsStrip } from "@/components/artenes/channels-strip"
+import { Telephony } from "@/components/artenes/telephony"
+import { VoiceAgent } from "@/components/artenes/voice-agent"
+import { Omnichannel } from "@/components/artenes/omnichannel"
+import { FlowBuilder } from "@/components/artenes/flow-builder"
+import { Segments } from "@/components/artenes/segments"
+import { Management } from "@/components/artenes/management"
+import { Pricing } from "@/components/artenes/pricing"
+import { Faq } from "@/components/artenes/faq"
+import { DemoCta } from "@/components/artenes/demo-cta"
+import { Footer } from "@/components/artenes/footer"
 
 export default function Home() {
   return (
-    <>
-      <ThemeToggle />
-      <HeaderNebula logo={logo} />
-      <main>
-        {/* <Hero /> */}
-        <LaserFlowBoxExample />
-        {/* <SocialProof /> */}
-        <Features />
-        <HowItWorks />
-        <Benefits />
-        <Integrations />
-        <Testimonials />
+    <MotionProvider>
+      <HeaderNebula logo={logo.src} />
+      <main className="bg-surface-dark">
+        <Hero />
+        <PlatformExplorer />
+        <ChannelsStrip />
+        <Telephony />
+        <VoiceAgent />
+        <Omnichannel />
+        <FlowBuilder />
+        <Segments />
+        <Management />
         <Pricing />
-        <FAQ2 />
-        {/* <CTA /> */}
+        <Faq />
+        <DemoCta />
       </main>
       <Footer />
-    </>
+    </MotionProvider>
   )
 }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { StructuredData } from './structured-data'
+import { site } from '@/lib/site'
 import './globals.css'
 
 const geist = Geist({
@@ -9,27 +10,28 @@ const geist = Geist({
   variable: '--font-geist'
 });
 
+const title = 'Artenes | Discador, URA e atendimento omnichannel em uma só plataforma'
+const description = site.description
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nexusai.com.br'),
-  title: 'NexusAI | Plataforma de Comunicação e Automação com IA',
-  description: 'Discador automático com IA, URA inteligente, atendimento omnichannel e chatbot com IA WhatsApp. Automatize seu atendimento e aumente suas vendas com inteligência artificial.',
-  keywords: ['discador automático com IA', 'URA inteligente', 'atendimento omnichannel', 'automação de atendimento', 'chatbot com IA WhatsApp', 'agentes de voz IA'],
-  authors: [{ name: 'NexusAI' }],
-  creator: 'NexusAI',
+  metadataBase: new URL(site.url),
+  title,
+  description,
+  keywords: ['agente de voz com IA', 'atendimento por voz com IA', 'discador automático', 'discador preditivo', 'discador power', 'URA', 'URA reversa', 'atendimento omnichannel', 'contact center', 'WhatsApp para empresas', 'chatbot', 'call center em nuvem'],
+  authors: [{ name: site.name }],
+  creator: site.name,
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    url: 'https://nexusai.com.br',
-    siteName: 'NexusAI',
-    title: 'NexusAI | Plataforma de Comunicação e Automação com IA',
-    description: 'Discador automático com IA, URA inteligente, atendimento omnichannel e chatbot com IA WhatsApp. Automatize seu atendimento e aumente suas vendas.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'NexusAI - Plataforma de Comunicação e Automação com IA' }],
+    url: site.url,
+    siteName: site.name,
+    title,
+    description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NexusAI | Plataforma de Comunicação e Automação com IA',
-    description: 'Discador automático com IA, URA inteligente, atendimento omnichannel e chatbot com IA WhatsApp.',
-    images: ['/og-image.png'],
+    title,
+    description,
   },
   robots: {
     index: true,
@@ -56,7 +58,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0a0a0a',
+  themeColor: '#060010',
   width: 'device-width',
   initialScale: 1,
 }
@@ -67,7 +69,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className="theme-cobalto">
       <body className={`${geist.variable} font-sans antialiased`}>
         <StructuredData />
         {children}

@@ -449,3 +449,55 @@ box-shadow: 0 20px 60px -12px rgba(54, 91, 209, 0.15);
 6. **Feedback em toda interacao** — hover states, glows, animacoes em todos elementos interativos
 7. **Mobile-first responsivo** — design comeca no mobile, escala para desktop
 8. **Performance consciente** — LaserFlow com DPR adaptativo, IntersectionObserver
+
+---
+
+## 14. Estudo de cor (landing Artenes)
+
+### Contexto
+- **Produto:** contact center omnichannel com telefonia, discador, URA, agente de voz com IA e chat.
+- **Quem compra:** gestores de operação em consórcio, bancos, investimentos, clínicas e cobrança.
+- **O que a cor precisa transmitir:** confiança e segurança (financeiro e saúde), tecnologia e "sinal" (telecom/IA) e o lado humano da conversa.
+- **Concorrência:** muitos concorrentes usam roxo e violeta, e o gradiente azul + magenta virou o clichê visual de "produto de IA". A paleta original (`#365bd1` → `#C74BF2`) está nesse grupo.
+
+### Regras aplicadas
+- **60-30-10:** 60% base escura, 30% superfícies e texto, 10% acento (CTAs, estados ao vivo, destaques).
+- **Gradiente análogo:** o gradiente de marca usa matizes vizinhos (≤ 40°), para não "sujar" no meio.
+- **Contraste vem da luminância e da temperatura**, não de mais cores: base fria e escura com acento claro.
+- **CTA com tokens próprios** (`--cta-from`, `--cta-to`, `--cta-foreground`), escolhidos para passar no WCAG AA (≥ 4,5:1).
+- **Cores de canal ficam fixas** em qualquer tema (WhatsApp, Instagram etc.), porque são reconhecimento, não marca.
+
+### Proposta A: Cobalto Confiança (`.theme-cobalto`)
+Harmonia **análoga fria**: azul 220° → azul-céu 199°, sobre base navy.
+
+| Papel | Cor |
+|---|---|
+| Base | `#060C1C` / `#040815` |
+| Superfície | `#0A1530` |
+| Acento | `#3B82F6` |
+| Acento claro | `#93C5FD` |
+| Secundária | `#38BDF8` |
+| CTA | `#2563EB` → `#0369A1`, texto branco |
+
+- **Por quê:** azul é a associação de confiança mais forte para bancos, investimentos e consórcio. Tirar o magenta afasta a marca do clichê de IA e passa sobriedade B2B.
+- **Contraste:** CTA 5,2–5,9:1, texto secundário 7,0:1.
+- **Risco:** é uma escolha segura, mas menos distintiva. Muitas fintechs também são azuis.
+
+### Proposta B: Âmbar Sinal (`.theme-ambar`)
+**Contraste complementar quente × frio** (Itten): acentos âmbar 38° → coral 14°, análogos entre si, sobre base azul-petróleo (~210°).
+
+| Papel | Cor |
+|---|---|
+| Base | `#06121C` / `#040C14` |
+| Superfície | `#0B1C2A` |
+| Acento | `#FFA62B` |
+| Acento claro | `#FFCF7A` |
+| Secundária | `#FF6B4A` |
+| CTA | `#FFB547` → `#FF7A45`, texto `#1A0E05` |
+
+- **Por quê:** o âmbar é a cor que o olho encontra primeiro num fundo escuro, então CTAs, "ao vivo" e números saltam. O calor traduz o lado humano da voz e da conversa, e a base azul mantém a confiança. Isso diferencia a marca de quase todos os concorrentes.
+- **Contraste:** CTA 7,3–10,8:1, texto secundário 7,3:1.
+- **Risco:** é mais ousada. Exige texto escuro nos botões (já tratado pelo `--cta-foreground`).
+
+### Decisão
+Em 03/12/2026 o tema **Cobalto Confiança** (`.theme-cobalto`) foi adotado como o único tema da landing, aplicado no `<html>` em `app/layout.tsx`. O seletor de temas e os demais temas foram removidos.

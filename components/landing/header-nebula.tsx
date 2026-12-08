@@ -8,22 +8,21 @@ import ShinyText from "@/components/ShinyText"
 
 /* ─── nav data ─── */
 const navLinks = [
-  { href: "#features", label: "Recursos" },
-  // { href: "#how-it-works", label: "Como Funciona" },
-  { href: "#integrations", label: "Integrações" },
-  { href: "#pricing", label: "Planos" },
+  { href: "/#telefonia", label: "Telefonia" },
+  { href: "/#agente-voz", label: "Agente de voz" },
+  { href: "/#omnichannel", label: "Omnichannel" },
+  { href: "/#flow", label: "Fluxos" },
+  { href: "/#planos", label: "Planos" },
   { href: "/sobre", label: "Sobre nós" },
-  // { href: "#faq", label: "FAQ" },
-  // { href: "/sobre", label: "Sobre nós" },
 ]
 
 const solutionLinks = [
-  { label: "Discador automático IA", href: "/projects/featured" },
-  { label: "Agente de IA", href: "/projects/case-studies" },
-  { label: "URA Inteligente", href: "/projects/ura" },
-  { label: "Atendimento Omnichannel", href: "/projects/omnichannel" },
-  { label: "Automações", href: "/projects/automacoes" },
-  { label: "Agendamento Inteligente", href: "/projects/agendamento" },
+  { label: "Consórcio", href: "/#segmentos" },
+  { label: "Clínicas médicas", href: "/#segmentos" },
+  { label: "Bancos e financeiras", href: "/#segmentos" },
+  { label: "Investimentos", href: "/#segmentos" },
+  { label: "Cobrança", href: "/#segmentos" },
+  { label: "Varejo e educação", href: "/#segmentos" },
 ]
 
 /* ─── component ─── */
@@ -89,7 +88,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
             </Link>
 
             {/* ── desktop nav ── */}
-            <div className="hidden items-center gap-1 md:flex">
+            <div className="hidden items-center gap-1 lg:flex">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -111,7 +110,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
                 <button
                   className="group relative flex items-center gap-1 rounded-lg px-3.5 py-2 text-[13.5px] font-medium text-white/55 transition-colors duration-300 hover:text-white/95"
                 >
-                  Soluções
+                  Segmentos
                   <svg
                     className="h-3.5 w-3.5 transition-transform duration-300"
                     style={{ transform: solutionsOpen ? "rotate(180deg)" : "rotate(0)" }}
@@ -156,7 +155,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
             </div>
 
             {/* ── desktop CTAs ── */}
-            <div className="hidden items-center gap-3 md:flex">
+            <div className="hidden items-center gap-3 lg:flex">
               <Link
                 href="/login"
                 className="rounded-lg px-4 py-2 text-[13.5px] font-medium text-white/60 transition-colors duration-300 hover:text-white/90"
@@ -176,7 +175,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
               </Link>
 
               <Link
-                href="#cta"
+                href="/#demo"
                 className="group relative overflow-hidden rounded-lg px-5 py-2 text-[13.5px] font-semibold text-white transition-all duration-300"
               >
                 {/* animated border */}
@@ -195,7 +194,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
                 {/* glow */}
                 <span className="absolute inset-0 rounded-lg opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ boxShadow: "0 0 24px rgba(var(--accent-rgb), 0.35)" }} />
                 <span className="relative flex items-center gap-1.5">
-                  Começar Grátis
+                  Agendar demonstração
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
               </Link>
@@ -204,7 +203,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
             {/* ── mobile hamburger ── */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="relative z-[110] flex h-10 w-10 items-center justify-center rounded-lg md:hidden"
+              className="relative z-[110] flex h-10 w-10 items-center justify-center rounded-lg lg:hidden"
               aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
             >
               <div className="flex w-5 flex-col items-end gap-[5px]">
@@ -259,7 +258,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
                   transition={{ duration: 0.4, delay: 0.05 + navLinks.length * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="border-b border-white/[0.04] py-4">
-                    <span className="text-[22px] font-medium tracking-tight text-white/80">Soluções</span>
+                    <span className="text-[22px] font-medium tracking-tight text-white/80">Segmentos</span>
                     <div className="mt-4 flex flex-col gap-2 pl-2">
                       {solutionLinks.map((sol, j) => (
                         <Link
@@ -305,7 +304,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
                 className="mt-10 flex flex-col gap-3"
               >
                 <Link
-                  href="#cta"
+                  href="/#demo"
                   onClick={closeMobile}
                   className="group relative flex items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3.5 text-[15px] font-semibold text-white"
                 >
@@ -316,7 +315,7 @@ export function HeaderNebula({ logo }: { logo?: string }) {
                     }}
                   />
                   <span className="absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ boxShadow: "inset 0 0 30px rgba(var(--accent-light-rgb), 0.2)" }} />
-                  <span className="relative">Começar Grátis</span>
+                  <span className="relative">Agendar demonstração</span>
                   <ArrowRight className="relative h-4 w-4" />
                 </Link>
 

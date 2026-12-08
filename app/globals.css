@@ -41,6 +41,15 @@
   --surface-dark-rgb: 6, 0, 16;
   --pricing-bg: #061028;
   --glare-color: #1e254d;
+  /* Tokens da landing: derivados do tema ativo, sobrescritos pelos temas que querem valores próprios */
+  --surface-deep: color-mix(in oklab, var(--surface-dark) 75%, #000);
+  --surface-panel: color-mix(in oklab, var(--surface-dark) 90%, var(--accent-hex) 10%);
+  --surface-footer: color-mix(in oklab, var(--surface-dark) 55%, #000);
+  --pricing-card: color-mix(in oklab, var(--pricing-bg) 85%, #000);
+  --accent-secondary-soft: color-mix(in oklab, var(--accent-secondary) 55%, #fff);
+  --cta-from: var(--accent-hex);
+  --cta-to: var(--accent-secondary);
+  --cta-foreground: #ffffff;
   --sidebar: oklch(0.1 0 0);
   --sidebar-foreground: oklch(0.98 0 0);
   --sidebar-primary: oklch(0.65 0.18 250);
@@ -97,239 +106,61 @@
   --sidebar-ring: oklch(0.65 0.18 250);
 }
 
-/* ── Solar Warmth Theme ── */
-.theme-solar {
-  --accent: #E07A3A;
-  --accent-hex: #E07A3A;
-  --accent-foreground: #050404;
-  --accent-secondary: #DC4F4F;
-  --accent-light: #E8B84B;
-  --accent-rgb: 224, 122, 58;
-  --accent-light-rgb: 232, 184, 75;
-  --accent-secondary-rgb: 220, 79, 79;
-  --background: #050404;
-  --foreground: #F5F0EB;
-  --card: #151110;
-  --card-foreground: #F5F0EB;
-  --popover: #151110;
-  --popover-foreground: #F5F0EB;
-  --primary: #F5F0EB;
-  --primary-foreground: #0B0908;
-  --secondary: #1E1915;
-  --secondary-foreground: #F5F0EB;
-  --muted: #1E1915;
-  --muted-foreground: #9A8D82;
+/* ── Tema oficial: Cobalto Confiança (aplicado no <html> em app/layout.tsx) ──
+   Harmonia análoga fria (azul 220° → azul-céu 199°) sobre base navy.
+   Estudo completo em DESIGN_SYSTEM.md, seção 14. */
+.theme-cobalto {
+  --accent: #3B82F6;
+  --accent-hex: #3B82F6;
+  --accent-foreground: #FFFFFF;
+  --accent-light: #93C5FD;
+  --accent-secondary: #38BDF8;
+  --accent-secondary-soft: #BAE6FD;
+  --accent-rgb: 59, 130, 246;
+  --accent-light-rgb: 147, 197, 253;
+  --accent-secondary-rgb: 56, 189, 248;
+  --cta-from: #2563EB;
+  --cta-to: #0369A1;
+  --cta-foreground: #FFFFFF;
+  --background: #050A16;
+  --foreground: #F1F5FF;
+  --card: #0A1228;
+  --card-foreground: #F1F5FF;
+  --popover: #0A1228;
+  --popover-foreground: #F1F5FF;
+  --primary: #F1F5FF;
+  --primary-foreground: #050A16;
+  --secondary: #111C38;
+  --secondary-foreground: #F1F5FF;
+  --muted: #111C38;
+  --muted-foreground: #8B9BBD;
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: #2C2320;
-  --input: #1E1915;
-  --ring: #E07A3A;
-  --surface-dark: #0F0C09;
-  --surface-dark-rgb: 15, 12, 9;
-  --surface-card: #151110;
-  --pricing-bg: #120E09;
-  --glare-color: #3D2A1A;
-  --chart-1: #E07A3A;
-  --chart-2: #DC4F4F;
-  --chart-3: #E8B84B;
-  --chart-4: #2EC4B6;
-  --chart-5: #F0B88A;
-  --sidebar: #0F0C09;
-  --sidebar-foreground: #F5F0EB;
-  --sidebar-primary: #E07A3A;
-  --sidebar-primary-foreground: #F5F0EB;
-  --sidebar-accent: #1E1915;
-  --sidebar-accent-foreground: #F5F0EB;
-  --sidebar-border: #2C2320;
-  --sidebar-ring: #E07A3A;
-}
-
-/* ── Emerald Rose Theme ── */
-.theme-emerald {
-  --accent: #34D399;
-  --accent-hex: #34D399;
-  --accent-foreground: #052E1C;
-  --accent-secondary: #F472B6;
-  --accent-light: #6EE7B7;
-  --accent-rgb: 52, 211, 153;
-  --accent-light-rgb: 110, 231, 183;
-  --accent-secondary-rgb: 244, 114, 182;
-  --background: #060B08;
-  --foreground: #F0F5F2;
-  --card: #0A120E;
-  --card-foreground: #F0F5F2;
-  --popover: #0A120E;
-  --popover-foreground: #F0F5F2;
-  --primary: #F0F5F2;
-  --primary-foreground: #060B08;
-  --secondary: #121E18;
-  --secondary-foreground: #F0F5F2;
-  --muted: #121E18;
-  --muted-foreground: #7A9486;
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: #1A2B22;
-  --input: #121E18;
-  --ring: #34D399;
-  --surface-dark: #040A07;
-  --surface-dark-rgb: 4, 10, 7;
-  --surface-card: #0A120E;
-  --pricing-bg: #061210;
-  --glare-color: #1A3D2A;
-  --chart-1: #34D399;
-  --chart-2: #F472B6;
-  --chart-3: #6EE7B7;
-  --chart-4: #FBBF24;
-  --chart-5: #A78BFA;
-  --sidebar: #040A07;
-  --sidebar-foreground: #F0F5F2;
-  --sidebar-primary: #34D399;
-  --sidebar-primary-foreground: #052E1C;
-  --sidebar-accent: #121E18;
-  --sidebar-accent-foreground: #F0F5F2;
-  --sidebar-border: #1A2B22;
-  --sidebar-ring: #34D399;
-}
-
-/* ── Copper Teal Theme ── */
-.theme-copper {
-  --accent: #D4845A;
-  --accent-hex: #D4845A;
-  --accent-foreground: #0C0A08;
-  --accent-secondary: #2EC4B6;
-  --accent-light: #F0B88A;
-  --accent-rgb: 212, 132, 90;
-  --accent-light-rgb: 240, 184, 138;
-  --accent-secondary-rgb: 46, 196, 182;
-  --background: #0C0A08;
-  --foreground: #F5F0EB;
-  --card: #161210;
-  --card-foreground: #F5F0EB;
-  --popover: #161210;
-  --popover-foreground: #F5F0EB;
-  --primary: #F5F0EB;
-  --primary-foreground: #0C0A08;
-  --secondary: #1E1915;
-  --secondary-foreground: #F5F0EB;
-  --muted: #1E1915;
-  --muted-foreground: #9C8E82;
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: #2A2420;
-  --input: #1E1915;
-  --ring: #D4845A;
-  --surface-dark: #100D0A;
-  --surface-dark-rgb: 16, 13, 10;
-  --surface-card: #161210;
-  --pricing-bg: #140F0A;
-  --glare-color: #3D2E1A;
-  --chart-1: #D4845A;
-  --chart-2: #2EC4B6;
-  --chart-3: #F0B88A;
-  --chart-4: #8B5CF6;
-  --chart-5: #E8B84B;
-  --sidebar: #100D0A;
-  --sidebar-foreground: #F5F0EB;
-  --sidebar-primary: #D4845A;
-  --sidebar-primary-foreground: #F5F0EB;
-  --sidebar-accent: #1E1915;
-  --sidebar-accent-foreground: #F5F0EB;
-  --sidebar-border: #2A2420;
-  --sidebar-ring: #D4845A;
-}
-
-/* ── Arctic Aurora Theme ── */
-.theme-arctic {
-  --accent: #22D3EE;
-  --accent-hex: #22D3EE;
-  --accent-foreground: #042F35;
-  --accent-secondary: #A78BFA;
-  --accent-light: #67E8F9;
-  --accent-rgb: 34, 211, 238;
-  --accent-light-rgb: 103, 232, 249;
-  --accent-secondary-rgb: 167, 139, 250;
-  --background: #050A0D;
-  --foreground: #EDF4F8;
-  --card: #0C1317;
-  --card-foreground: #EDF4F8;
-  --popover: #0C1317;
-  --popover-foreground: #EDF4F8;
-  --primary: #EDF4F8;
-  --primary-foreground: #050A0D;
-  --secondary: #121C22;
-  --secondary-foreground: #EDF4F8;
-  --muted: #121C22;
-  --muted-foreground: #7A8E9A;
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: #1A2530;
-  --input: #121C22;
-  --ring: #22D3EE;
-  --surface-dark: #070D11;
-  --surface-dark-rgb: 7, 13, 17;
-  --surface-card: #0C1317;
-  --pricing-bg: #081018;
-  --glare-color: #153040;
-  --chart-1: #22D3EE;
-  --chart-2: #A78BFA;
-  --chart-3: #67E8F9;
-  --chart-4: #F472B6;
-  --chart-5: #34D399;
-  --sidebar: #070D11;
-  --sidebar-foreground: #EDF4F8;
-  --sidebar-primary: #22D3EE;
-  --sidebar-primary-foreground: #042F35;
-  --sidebar-accent: #121C22;
-  --sidebar-accent-foreground: #EDF4F8;
-  --sidebar-border: #1A2530;
-  --sidebar-ring: #22D3EE;
-}
-
-/* ── Midnight Gold Theme ── */
-.theme-gold {
-  --accent: #D4A853;
-  --accent-hex: #D4A853;
-  --accent-foreground: #0A0810;
-  --accent-secondary: #7C6AEB;
-  --accent-light: #E8CC82;
-  --accent-rgb: 212, 168, 83;
-  --accent-light-rgb: 232, 204, 130;
-  --accent-secondary-rgb: 124, 106, 235;
-  --background: #08070C;
-  --foreground: #F2F0F5;
-  --card: #100F16;
-  --card-foreground: #F2F0F5;
-  --popover: #100F16;
-  --popover-foreground: #F2F0F5;
-  --primary: #F2F0F5;
-  --primary-foreground: #08070C;
-  --secondary: #1A1822;
-  --secondary-foreground: #F2F0F5;
-  --muted: #1A1822;
-  --muted-foreground: #908599;
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: #252030;
-  --input: #1A1822;
-  --ring: #D4A853;
-  --surface-dark: #0A0910;
-  --surface-dark-rgb: 10, 9, 16;
-  --surface-card: #100F16;
-  --pricing-bg: #0E0C14;
-  --glare-color: #3D3520;
-  --chart-1: #D4A853;
-  --chart-2: #7C6AEB;
-  --chart-3: #E8CC82;
+  --border: #1A2547;
+  --input: #111C38;
+  --ring: #3B82F6;
+  --surface-dark: #060C1C;
+  --surface-dark-rgb: 6, 12, 28;
+  --surface-card: #081022;
+  --surface-deep: #040815;
+  --surface-panel: #0A1530;
+  --surface-footer: #03060F;
+  --pricing-bg: #071233;
+  --pricing-card: #0A1739;
+  --glare-color: #1E2E5C;
+  --chart-1: #3B82F6;
+  --chart-2: #38BDF8;
+  --chart-3: #93C5FD;
   --chart-4: #34D399;
-  --chart-5: #F472B6;
-  --sidebar: #0A0910;
-  --sidebar-foreground: #F2F0F5;
-  --sidebar-primary: #D4A853;
-  --sidebar-primary-foreground: #0A0810;
-  --sidebar-accent: #1A1822;
-  --sidebar-accent-foreground: #F2F0F5;
-  --sidebar-border: #252030;
-  --sidebar-ring: #D4A853;
+  --chart-5: #FBBF24;
+  --sidebar: #060C1C;
+  --sidebar-foreground: #F1F5FF;
+  --sidebar-primary: #3B82F6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #111C38;
+  --sidebar-accent-foreground: #F1F5FF;
+  --sidebar-border: #1A2547;
+  --sidebar-ring: #3B82F6;
 }
 
 @theme inline {
@@ -376,6 +207,14 @@
   --color-pricing-bg: var(--pricing-bg);
   --color-surface-dark: var(--surface-dark);
   --color-surface-card: var(--surface-card);
+  --color-surface-deep: var(--surface-deep);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-footer: var(--surface-footer);
+  --color-pricing-card: var(--pricing-card);
+  --color-accent-secondary-soft: var(--accent-secondary-soft);
+  --color-cta-from: var(--cta-from);
+  --color-cta-to: var(--cta-to);
+  --color-cta-foreground: var(--cta-foreground);
 }
 
 @layer base {
@@ -385,4 +224,31 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* ── Artenes landing utilities ── */
+@layer utilities {
+  .text-gradient-brand {
+    background-image: linear-gradient(100deg, var(--accent-light) 0%, var(--accent-hex) 45%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .mask-fade-y {
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mask-radial {
+    mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -18,7 +18,7 @@ import {
   TrendingUp,
 } from "lucide-react"
 import { HeaderNebula } from "@/components/landing/header-nebula"
-import { Footer } from "@/components/landing/footer"
+import { Footer } from "@/components/artenes/footer"
 import logo from "@/public/icon.svg"
 import CountUp from "@/components/CountUp"
 
@@ -110,7 +110,7 @@ export default function SobrePage() {
 
   return (
     <>
-      <HeaderNebula logo={logo} />
+      <HeaderNebula logo={logo.src} />
 
       <main className="bg-surface-dark">
         {/* ════════════════════════════════════════════
